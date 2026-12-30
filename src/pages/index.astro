@@ -1,0 +1,76 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/page.css';
+const clientId = import.meta.env.PUBLIC_C2_CLIENT_ID ?? '';
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Erg Year</title>
+    <meta name="description" content="Your year on the erg, from your Concept2 logbook. Worked out in your browser and kept there." />
+    <meta name="theme-color" content="#0b4fd6" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-client-id={clientId}>
+    <header id="bar" hidden>
+      <strong>Erg Year</strong>
+      <span id="sample-note" hidden>Sample data</span>
+      <label>Year <select id="bar-year"></select></label>
+      <button id="forget" type="button">Forget me</button>
+    </header>
+
+    <main id="landing">
+      <div class="pitch">
+        <h1>Your year on the erg</h1>
+        <p class="lead">Every metre, every early alarm and every split you’re still cross about, from your Concept2 logbook.</p>
+        <p id="message" role="alert" hidden></p>
+        <div class="start">
+          <label>Year <select id="year"></select></label>
+          <button id="connect" type="button" class="main">Connect your logbook</button>
+          <button id="sample" type="button">Try a sample year</button>
+        </div>
+        <p id="unconfigured" hidden>Sign-in isn’t set up on this copy of the site. A personal token works below.</p>
+        <p id="progress" role="status" hidden></p>
+        <details>
+          <summary>Use a personal token instead</summary>
+          <p>In the Concept2 logbook, go to Edit Profile, then Applications, then Concept2 Logbook API, and create a token. With a token, this site’s server isn’t involved at all.</p>
+          <form id="token-form">
+            <label for="token">Token</label>
+            <input id="token" type="password" autocomplete="off" spellcheck="false" required />
+            <button type="submit">Use token</button>
+          </form>
+        </details>
+      </div>
+      <svg id="course" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g class="lanes"><path d="M60 -20V920" /><path d="M300 -20V920" /><path d="M540 -20V920" /></g>
+        <g class="scull">
+          <g class="wake"><circle cx="-128" cy="150" r="17" /><circle cx="128" cy="150" r="17" /><circle cx="-128" cy="290" r="11" /><circle cx="128" cy="290" r="11" /><circle cx="-128" cy="410" r="6" /><circle cx="128" cy="410" r="6" /></g>
+          <path class="shade" d="M12 -330C44 -140 44 160 12 360C-20 160 -20 -140 12 -330Z" />
+          <path class="hull" d="M0 -340C31 -150 31 150 0 350C-31 150 -31 -150 0 -340Z" />
+          <path class="deck" d="M0 -340C13 -262 20 -185 22 -104H-22C-20 -185 -13 -262 0 -340ZM0 350C12 275 19 200 21 118H-21C-19 200 -12 275 0 350Z" />
+          <path class="rigger" d="M-20 22L-62 6L-20 -14M20 22L62 6L20 -14" />
+          <path class="oar" d="M-8 34L-196 -52M8 34L196 -52" />
+          <path class="blade" d="M-188 -58L-238 -82L-246 -62L-196 -40ZM188 -58L238 -82L246 -62L196 -40Z" />
+          <path class="legs" d="M-8 34L-8 88M8 34L8 88" />
+          <path class="arms" d="M-17 2L-10 34M17 2L10 34" />
+          <ellipse class="back" cx="0" cy="-2" rx="22" ry="13" />
+          <circle class="head" cx="0" cy="-4" r="10.5" />
+        </g>
+      </svg>
+    </main>
+
+    <main id="story" hidden></main>
+
+    <footer>
+      <h2>Your data stays with you</h2>
+      <p>Your browser asks Concept2 for your results directly and works everything out itself. They are never sent to this site, saved to disk or shared, and they’re gone when you close the tab. There are no cookies, analytics or adverts.</p>
+      <p>When you sign in, a small function on this site swaps Concept2’s one-time code for a read-only access token and passes it to your browser. It keeps no copy. The token lasts until you close the tab or press Forget me. To cancel access altogether, remove the app under Applications in your Concept2 profile.</p>
+      <p>The site is hosted on Microsoft Azure, which handles your IP address in order to deliver the page.</p>
+      <p>An independent project by <a href="https://rj-cooper.co.uk">Richard Cooper</a>. Not affiliated with or endorsed by Concept2.</p>
+    </footer>
+    <div id="tip" role="tooltip" hidden></div>
+    <script>import '../client/app.ts';</script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "bindings": [
+    { "authLevel": "anonymous", "type": "httpTrigger", "direction": "in", "name": "request", "methods": ["post"] },
+    { "type": "http", "direction": "out", "name": "res" }
+  ]
+}
