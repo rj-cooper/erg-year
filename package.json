@@ -1,6 +1,7 @@
 {
   "name": "erg-year",
   "private": true,
+  "license": "MIT",
   "version": "0.1.0",
   "type": "module",
   "description": "Your year on the erg, from the Concept2 logbook, worked out entirely in the browser.",
