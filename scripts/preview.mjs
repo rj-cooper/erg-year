@@ -2,7 +2,7 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
-import { exchange } from '../api/token/index.mjs';
+import { exchange } from '../api/lib/exchange.mjs';
 
 const root = resolve('dist');
 const { globalHeaders } = JSON.parse(await readFile(resolve(root, 'staticwebapp.config.json'), 'utf8'));

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { exchange } from './index.mjs';
+import { exchange } from './exchange.mjs';
+import * as entry from '../token/index.mjs';
 
 const env = { PUBLIC_C2_CLIENT_ID: 'id', C2_CLIENT_SECRET: 'shh', C2_REDIRECT_URI: 'https://x/' };
 
@@ -25,4 +26,11 @@ test('a refusal says nothing about why', async () => {
 test('missing code and missing settings are told apart', async () => {
   assert.equal((await exchange(undefined, env)).status, 400);
   assert.equal((await exchange('abc', {})).status, 500);
+});
+
+test('the entry point has one export and answers', async () => {
+  assert.deepEqual(Object.keys(entry), ['default']);
+  const context = {};
+  await entry.default(context, { body: {} });
+  assert.equal(context.res.status, 400);
 });
